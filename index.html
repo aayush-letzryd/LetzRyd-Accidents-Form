@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LetzRyd Vehicle Accidents & Incident Registry Portal">
+    <title>LetzRyd · Accidents Portal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Poppins:wght@600;700;800&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <link href="https://unpkg.com/survey-jquery/defaultV2.min.css" rel="stylesheet">
+    <script src="https://unpkg.com/survey-jquery/survey.jquery.min.js"></script>
+
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+<header class="lr-header">
+    <div class="lr-header-inner">
+        <div class="lr-header-brand">
+            <img src="https://letzryd.com/replica-assets/letzryd-long-png-logo-Aq2o3DNOw1i2kBMB-7ab04eaa76.png"
+                 alt="LetzRyd Logo" class="lr-logo"
+                 id="logoHome" onclick="showTab('registry')" style="cursor:pointer">
+            <span class="lr-h-divider"></span>
+            <span class="lr-portal-name">Partner Accidents Portal</span>
+        </div>
+
+        <div class="lr-header-right">
+            <div class="lr-tabs">
+                <button class="lr-tab" id="nav-form" onclick="showTab('form')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line></svg>
+                    Incident Form
+                </button>
+                <button class="lr-tab lr-tab--active" id="nav-registry" onclick="showTab('registry')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    Accidents Registry
+                </button>
+            </div>
+            
+            <div class="lr-header-user" style="margin-left: 1.5rem;">
+                <span class="lr-header-user-label">FLEET SAFETY OPERATIONS</span>
+                <span class="lr-header-user-email">Incident Response Desk</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="lr-main">
+    
+    <div id="tab-registry" style="display: block;">
+        <div class="lr-records-card">
+            <div class="lr-rc-header">
+                <div class="lr-rc-header-left">
+                    <h2 class="lr-rc-title">Accidents & Incident Registry</h2>
+                    <p class="lr-rc-desc">Live audit log of all reported fleet accidents, damages, and financial liabilities.</p>
+                </div>
+                <div class="lr-rc-header-actions">
+                    <button class="lr-btn lr-btn-outline">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        Export CSV
+                    </button>
+                    <button class="lr-btn lr-btn-green" onclick="showTab('form')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        Add Entry
+                    </button>
+                </div>
+            </div>
+
+            <div class="lr-table-wrap">
+                <table class="lr-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Date / Time</th>
+                            <th>Vehicle Details</th>
+                            <th>Driver & Location</th>
+                            <th>Financial Impact</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registryTableBody">
+                        <tr>
+                            <td class="font-bold text-gray-900">#1005</td>
+                            <td><div class="text-gray-900 font-bold">2026-06-30</div><div class="text-xs text-gray-500">14:30 PM</div></td>
+                            <td><div class="text-brand-blue font-bold">TS09 EA 1111</div><div class="text-xs text-gray-500">Vendor: ZoomRx Fleet</div></td>
+                            <td><div class="text-gray-900">Anil Kumble (D-5008)</div><div class="text-xs text-gray-500">Koramangala, BLR</div></td>
+                            <td><div class="text-red font-bold">₹ 14,500</div><div class="text-xs text-gray-500">Repair + Towing</div></td>
+                            <td><span class="lr-status lr-status-yellow">Needs Towing</span></td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-gray-900">#1004</td>
+                            <td><div class="text-gray-900 font-bold">2026-06-29</div><div class="text-xs text-gray-500">09:15 AM</div></td>
+                            <td><div class="text-brand-blue font-bold">MH02 IJ 1234</div><div class="text-xs text-gray-500">Vendor: IAC Transport</div></td>
+                            <td><div class="text-gray-900">Sunil Gavaskar (D-5007)</div><div class="text-xs text-gray-500">Andheri West, MUM</div></td>
+                            <td><div class="text-gray-900 font-bold">₹ 2,000</div><div class="text-xs text-gray-500">Fine Only</div></td>
+                            <td><span class="lr-status lr-status-green">Drivable</span></td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-gray-900">#1003</td>
+                            <td><div class="text-gray-900 font-bold">2026-06-28</div><div class="text-xs text-gray-500">23:45 PM</div></td>
+                            <td><div class="text-brand-blue font-bold">DL02 IJ 7777</div><div class="text-xs text-gray-500">Vendor: Zypp Infra</div></td>
+                            <td><div class="text-gray-900">Kapil Dev (D-5010)</div><div class="text-xs text-gray-500">Connaught Place, DEL</div></td>
+                            <td><div class="text-red font-bold">₹ 45,000</div><div class="text-xs text-gray-500">Major Repair</div></td>
+                            <td><span class="lr-status lr-status-red">Impounded</span></td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-gray-900">#1002</td>
+                            <td><div class="text-gray-900 font-bold">2026-06-25</div><div class="text-xs text-gray-500">18:20 PM</div></td>
+                            <td><div class="text-brand-blue font-bold">TN07 EF 7777</div><div class="text-xs text-gray-500">Vendor: BLEND Logistics</div></td>
+                            <td><div class="text-gray-900">Senthil Kumar (D-5005)</div><div class="text-xs text-gray-500">T-Nagar, CHN</div></td>
+                            <td><div class="text-gray-900 font-bold">₹ 500</div><div class="text-xs text-gray-500">Minor Scratch</div></td>
+                            <td><span class="lr-status lr-status-green">Drivable</span></td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-gray-900">#1001</td>
+                            <td><div class="text-gray-900 font-bold">2026-06-20</div><div class="text-xs text-gray-500">07:00 AM</div></td>
+                            <td><div class="text-brand-blue font-bold">TS09 EA 9999</div><div class="text-xs text-gray-500">Vendor: LetzRyd Direct</div></td>
+                            <td><div class="text-gray-900">Vikram Reddy (D-5006)</div><div class="text-xs text-gray-500">Hitech City, HYD</div></td>
+                            <td><div class="text-red font-bold">₹ 12,000</div><div class="text-xs text-gray-500">Repair</div></td>
+                            <td><span class="lr-status lr-status-yellow">Needs Towing</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="lr-table-footer">
+                <span>Showing 5 of 5 recent accidents</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-form" style="display: none;">
+        <div class="lr-form-card">
+            <div class="lr-form-card-header">
+                <div class="lr-fch-overlay"></div>
+                <div class="lr-fch-inner">
+                    <div class="lr-fch-left">
+                        <div class="lr-fch-logo-row">
+                            <span class="lr-fch-badge-desk" style="background:#034626; color: #07a39b; border-color: #012920;">ACCIDENT REPORTING</span>
+                            <span class="lr-fch-portal-lbl">• Fleet Safety</span>
+                        </div>
+                        <h2 class="lr-fch-title">Accidents Form</h2>
+                        <p class="lr-fch-desc">Log vehicle damages, driver details, repair costs, and upload mandatory scene photographs.</p>
+                    </div>
+
+                    <div class="lr-fch-right">
+                        <div class="lr-fch-search-box">
+                            <input type="text" id="accidentIdInput" placeholder="🔍 Edit existing Report (ID)..." class="lr-search-input">
+                            <button onclick="retrieveAccidentRecord()" class="lr-search-btn">Retrieve</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="surveyElement"></div>
+
+        </div>
+    </div>
+</main>
+
+<footer class="lr-footer">
+    <div class="lr-footer-inner">
+        <div class="lr-footer-left">
+            <img src="https://letzryd.com/replica-assets/letzryd-long-png-logo-Aq2o3DNOw1i2kBMB-7ab04eaa76.png"
+                 alt="LetzRyd" class="lr-footer-logo">
+            <span class="lr-footer-brand-text">LetzRyd Fleet Safety Operations</span>
+        </div>
+        <div class="lr-footer-contacts">
+            <span class="lr-footer-contact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                safety@letzryd.com
+            </span>
+            <span class="lr-footer-contact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.37 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.9a16 16 0 0 0 6 6l.93-.93a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                +91 90352 39090
+            </span>
+        </div>
+        <div class="lr-footer-copy">LetzRyd © Copyright 2026 | All Rights Reserved</div>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
