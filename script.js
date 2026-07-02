@@ -83,10 +83,10 @@ const surveyJson = {
                 { type: "text", name: "accident_reason", title: "❓ ACCIDENT REASON", placeholder: "Brief cause (e.g., Rear-ended, Skidded)...", isRequired: true },
                 { type: "comment", name: "accident_inspection", title: "📋 ACCIDENT INSPECTION (DAMAGE SUMMARY)", placeholder: "Describe the visible damage thoroughly...", isRequired: true, rows: 3 },
                 { type: "radiogroup", name: "insurance_status", title: "🛡️ INSURANCE CLAIM STATUS", choices: ["Claimed", "Pending", "Rejected", "N/A"], colCount: 2, isRequired: true },
+                { type: "text", name: "fine_amount", title: "💰 FINE AMOUNT (₹)", inputType: "number", placeholder: "0", min: 0 },
                 { type: "text", name: "repair_cost", title: "🛠️ ESTIMATED REPAIR COST (₹)", inputType: "number", placeholder: "0", min: 0 },
                 { type: "text", name: "toeing_cost", title: "🪝 TOWING COST (₹)", inputType: "number", placeholder: "0", min: 0 },
                 { type: "text", name: "challan_amount", title: "📜 CHALLAN AMOUNT (₹)", inputType: "number", placeholder: "0", min: 0 },
-                { type: "text", name: "fine_amount", title: "💰 OTHER FINE AMOUNT (₹)", inputType: "number", placeholder: "0", min: 0 },
                 { type: "comment", name: "comments", title: "📝 ADDITIONAL COMMENTS", placeholder: "Any other operational notes...", rows: 2 }
             ]
         },
